@@ -1,0 +1,8 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#f2f7fc"><link rel="icon" href="assets/icon.svg">
+<title>המעבדה של מאור</title><link rel="stylesheet" href="assets/app.css"></head><body class="home"><div class="wrap" id="app"><h1>המעבדה של מאור</h1></div>
+<script type="module">
+import topics from './topics/index.js'; import { read } from './assets/lib/store.js';
+const done = read(), app = document.getElementById('app'), next = topics.find(t => !done[t.id]), row = (t, i) => `<li class="${done[t.id] ? 'done' : ''}"><span class="num">${done[t.id] ? '✓' : i + 1}</span><div><b>${t.title}</b><small>${t.blurb}</small></div><div class="acts"><a class="btn" href="lesson.html?t=${t.id}">${done[t.id] ? 'שוב' : 'לשיעור'}</a><a class="btn quiet" href="sheet.html?t=${t.id}">דף עבודה</a></div></li>`;
+const hero = next ? `<section class="next"><div><h2>${next.title}</h2><p>${next.blurb}</p><a class="btn" href="lesson.html?t=${next.id}">מתחילים</a></div><div class="cover">${next.cover()}</div></section>` : '<section class="next"><div><h2>סיימת את כל הנושאים!</h2><p>אפשר לחזור לכל נושא שרוצים.</p></div></section>';
+app.insertAdjacentHTML('beforeend', hero + `<h3>כל הנושאים</h3><ol class="path">${topics.map(row).join('')}</ol><p class="foot"><a href="parents.html">להורים: הדפסה ותשובות</a></p>`);
+</script></body></html>
