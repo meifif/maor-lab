@@ -3,7 +3,7 @@ const N = ['חדה', 'ישרה', 'קהה'], G = ['גדולה', 'קטנה', 'שו
 const pair = (a, b) => `<div class="pr">${D.angle({ ...a, name: 'א', size: 112, len: 55, len2: a.len2 || 55 })}${D.angle({ ...b, name: 'ב', size: 112, len: 55, len2: b.len2 || 55 })}</div>`;
 const cmp = (a, b) => ex2(pair(a, b), Math.sign(b.deg - a.deg)); const ex2 = (p, s) => p + `<p>זווית א ${circle(G, s < 0 ? 0 : s > 0 ? 1 : 2)} לזווית ב</p>`;
 export default {
-  id: 'angles', title: 'זוויות', blurb: 'חדה, ישרה וקהה, ומי גדולה יותר', cover: () => D.angle({ deg: 60, size: 220, len: 150 }),
+  id: 'angles', title: 'זוויות', op: 'מבצע פינת הדף', blurb: 'חדה, ישרה וקהה, ומי גדולה יותר', cover: () => D.angle({ deg: 60, size: 220, len: 150 }),
   steps: [
     { say: 'זווית היא כמה **פתוחים** שני הקווים.\nישרה: כמו פינה של דף. חדה: פחות. קהה: יותר.', show: `<div class="cards">${[[45, 'חדה'], [90, 'ישרה'], [130, 'קהה']].map(([d, t]) => `<div>${D.angle({ deg: d, size: 200 })}<p class="cap">${t}</p></div>`).join('')}</div>` },
     { do: 'גרור את העיגול הצהוב ופתח את הזווית.\nכדי לבדוק, הנח פינה של דף.', use: W.angler({ goals: ['חדה', 'ישרה', 'קהה'] }) },

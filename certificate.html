@@ -1,0 +1,8 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#141b45"><link rel="icon" href="assets/icon.svg">
+<title>תעודת אלוף האלופים</title><link rel="stylesheet" href="assets/app.css"></head><body class="cert"><nav class="tools"><a class="btn quiet" href="./">לאקדמיה</a><button class="btn" type="button" onclick="print()">הדפסה</button></nav><main id="app"></main>
+<script type="module">
+// certificate.html?parent מציג את התעודה גם לפני שכל המשימות הושלמו
+import topics from './topics/index.js'; import { count } from './assets/lib/store.js'; import { AGENT, crest, medal, owl } from './assets/lib/academy.js';
+const left = topics.length - count(topics), ok = !left || new URLSearchParams(location.search).has('parent'); document.querySelector('.tools button').hidden = !ok;
+document.getElementById('app').innerHTML = ok ? `<article class="diploma">${crest(96)}<h1>אקדמיית האלופים</h1><p>מעניקה בגאווה לסוכן</p><p class="name">${AGENT}</p><p>שהשלים ${topics.length} משימות, התאמץ ולא ויתר,</p><p>את הדרגה הגבוהה ביותר באקדמיה:</p><p class="title">אלוף האלופים</p><footer><span>תאריך: ______________</span>${medal('★', 92)}<span>מפקד האקדמיה: ______________</span></footer></article>` : `<div class="hall wait">${owl('letter', 200)}<div><h2>התעודה עוד חתומה</h2><p>${left === 1 ? 'נשארה משימה אחת.' : `נשארו ${left} משימות.`}</p><a class="btn" href="./">לאקדמיה</a></div></div>`;
+</script></body></html>

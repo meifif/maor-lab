@@ -3,11 +3,12 @@
 body{background:#dfe8f0}
 .tools{display:flex;gap:1rem;justify-content:center;padding:1rem}
 .page{counter-reset:ex;width:210mm;height:297mm;overflow:hidden;margin:0 auto 1rem;padding:11mm 14mm 9mm;background:#fff;font-size:13.5pt;line-height:1.45;display:flex;flex-direction:column;justify-content:space-between;gap:3mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.page header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2.5px solid var(--ink);padding-bottom:1.5mm}
-.page h2{font-size:21pt}
+.page header{display:flex;gap:3mm;align-items:center;border-bottom:2.5px solid var(--ink);padding-bottom:1.5mm}
+.page h2{font-size:21pt;flex:1}
+.stamp{color:var(--wax);border:2px solid var(--wax);border-radius:4px;padding:.4mm 2.5mm;margin-inline-end:5mm;font-weight:600}
 .page h3{font-size:14pt;font-weight:500;margin-bottom:2mm;padding-inline-start:9mm;position:relative}
 .page h3:before{counter-increment:ex;content:counter(ex) ".";position:absolute;inset-inline-start:0;font-weight:700}
-.page footer{border-top:1.5px solid var(--ink);padding-top:1.5mm;text-align:center}
+.page footer{border-top:1.5px solid var(--ink);padding-top:1.5mm;display:flex;justify-content:space-between;font-size:11.5pt}
 .rem{display:flex;align-items:center;justify-content:space-between;gap:5mm;border:2px solid var(--ink);border-radius:8px;padding:2.5mm 4mm;white-space:pre-line;font-size:13pt}
 .rem svg{flex:none}.rem .blocks{flex-wrap:nowrap;gap:6px}
 .ex{break-inside:avoid}.ex svg{max-height:60mm}

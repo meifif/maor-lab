@@ -31,12 +31,12 @@ with sync_playwright() as p:
         pg = b.new_page(viewport={'width': w, 'height': h}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(U); ids = pg.evaluate("import('./topics/index.js').then(m => m.default.map(t => [t.id, t.steps.length]))")
         for id, n in ids:
-            pg.goto(f'{U}lesson.html?t={id}'); pg.wait_for_selector('.nav button', state='attached')
+            pg.goto(f'{U}lesson.html?t={id}'); pg.click('.go')
             for i in range(n):
                 r = pg.evaluate(SOLVE, [id, i])
                 if r: bad += 1; print(w, id, i, r)
                 if r and r != 'רחב מהמסך': break
-        pg.goto(U); done = pg.locator('li.done').count(); print(f'{w}x{h}: {done}/{len(ids)} שיעורים הושלמו', errs or ''); bad += len(errs) + (done != len(ids))
+        pg.goto(U); done = pg.locator('.win.lit').count(); print(f'{w}x{h}: {done}/{len(ids)} שיעורים הושלמו', errs or ''); bad += len(errs) + (done != len(ids))
     pg = b.new_page()
     for a in ('', '&answers'):
         pg.goto(f'{U}sheet.html?t=all{a}'); pg.wait_for_selector('.page')

@@ -1,7 +1,7 @@
 import * as D from '../assets/lib/draw.js'; import * as W from '../assets/lib/widgets.js'; import { ex, rem, B, circle, checks } from '../assets/lib/paper.js';
 const cmp = l => `<div class="cl" style="--c:2">${l.map(([a, b]) => `<p class="eq"><bdi dir="ltr" class="m">${a} ${B(a > b ? '&gt;' : '&lt;', 2.4)} ${b}</bdi></p>`).join('')}</div>`;
 export default {
-  id: 'compare', title: 'משווים ובונים מספרים', blurb: 'מי גדול יותר, ומה אפשר לבנות מספרות', cover: () => '<div class="cards"><span class="card">7</span><span class="card">0</span><span class="card">5</span></div>',
+  id: 'compare', title: 'משווים ובונים מספרים', op: 'מבצע מי הגדול', blurb: 'מי גדול יותר, ומה אפשר לבנות מספרות', cover: () => '<div class="cards"><span class="card">7</span><span class="card">0</span><span class="card">5</span></div>',
   steps: [
     { say: 'כשמשווים מספרים מתחילים מצד **שמאל**, מהספרה ששווה הכי הרבה.\nהסימן נפתח תמיד אל המספר הגדול.', show: '<p class="big"><span class="dk">3</span>,<span class="dh">8</span>57 &gt; <span class="dk">3</span>,<span class="dh">4</span>28</p><p class="cap">האלפים שווים. במאות: 8 גדול מ-4. גמרנו!</p>' },
     { do: 'לחץ על הספרה הראשונה, משמאל, שמכריעה מי גדול יותר.', use: W.firstDiff({ a: 3357, b: 3418 }) },

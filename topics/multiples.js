@@ -1,6 +1,6 @@
 import * as D from '../assets/lib/draw.js'; import * as W from '../assets/lib/widgets.js'; import { ex, eqs, rem, seq, circle } from '../assets/lib/paper.js';
 export default {
-  id: 'multiples', title: 'הכפולות של 8', blurb: '8, 16, 24 וממשיכים לקפוץ', cover: () => D.numline({ from: 0, to: 40, step: 8, w: 420, h: 150, jumps: [[0, 8], [8, 16], [16, 24], [24, 32]], dot: 32 }),
+  id: 'multiples', title: 'הכפולות של 8', op: 'מבצע שמונה', blurb: '8, 16, 24 וממשיכים לקפוץ', cover: () => D.numline({ from: 0, to: 40, step: 8, w: 420, h: 150, jumps: [[0, 8], [8, 16], [16, 24], [24, 32]], dot: 32 }),
   steps: [
     { say: 'כפולות של 8 הן כל המספרים שמגיעים אליהם בקפיצות של 8, מ-0.', show: D.numline({ from: 0, to: 80, step: 8, jumps: Array.from({ length: 10 }, (_, i) => [i * 8, i * 8 + 8, i + 1]) }) },
     { do: 'לחץ על הכפולות של 8 לפי הסדר.\nשים לב לדוגמה שנוצרת!', use: W.multiples({ n: 8, max: 80 }) },

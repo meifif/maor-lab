@@ -1,9 +1,10 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#f2f7fc"><link rel="icon" href="assets/icon.svg">
-<title>להורים</title><link rel="stylesheet" href="assets/app.css"></head><body class="home"><div class="wrap"><p><a class="btn quiet" href="./">הביתה</a></p><h1>להורים</h1>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#141b45"><link rel="icon" href="assets/icon.svg">
+<title>להורים</title><link rel="stylesheet" href="assets/app.css"></head><body class="home"><div class="wrap"><p><a class="btn quiet" href="./">לאקדמיה</a></p><h1>להורים</h1>
 <p>כל יום נושא אחד: קודם השיעור בטאבלט, ואחריו דף העבודה עם עיפרון.</p>
 <p>בהדפסה בוחרים A4 וגודל 100%, כדי שהסרגלים בדפים יצאו באורך אמיתי.</p>
-<p>הסימון "סיימתי" נשמר רק בדפדפן שבו עשו את השיעור.</p>
-<h3>דפים ותשובות</h3><ol class="path" id="l"></ol><p class="foot"><a href="sheet.html?t=all">כל דפי העבודה ברצף, להדפסה אחת</a></p></div>
+<p>כל משימה נפתחת ונסגרת בהצהרת האלוף, בקול. אחרי דף העבודה המפקד חותם בתחתית הדף.</p>
+<p>המדליות והדרגה נשמרות רק בדפדפן שבו נעשה השיעור.</p>
+<h3>דפים ותשובות</h3><ol class="path" id="l"></ol><p class="foot"><a href="sheet.html?t=all">כל דפי העבודה ברצף, להדפסה אחת</a><br><a href="certificate.html?parent">תעודת אלוף האלופים, להדפסה לטקס הסיום</a></p></div>
 <script type="module">
 import topics from './topics/index.js';
 document.getElementById('l').innerHTML = topics.map((t, i) => `<li><span class="num">${i + 1}</span><div><b>${t.title}</b><small>${['', 'עמוד אחד', 'שני עמודים'][t.sheet().length]}</small></div><div class="acts"><a class="btn quiet" href="sheet.html?t=${t.id}">דף עבודה</a><a class="btn quiet" href="sheet.html?t=${t.id}&answers">תשובות</a></div></li>`).join('');

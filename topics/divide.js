@@ -1,6 +1,6 @@
 import * as D from '../assets/lib/draw.js'; import * as W from '../assets/lib/widgets.js'; import { ex, eqs, rem, story, eq, squares } from '../assets/lib/paper.js';
 export default {
-  id: 'divide', title: 'חילוק', blurb: 'מחלקים שווה בשווה', cover: () => D.plates(2, 6, 74),
+  id: 'divide', title: 'חילוק', op: 'מבצע שווה בשווה', blurb: 'מחלקים שווה בשווה', cover: () => D.plates(2, 6, 74),
   steps: [
     { say: 'לחלק זה לחלק שווה בשווה.\n{{12 : 3}} זה 12 עוגיות ב-3 צלחות. בכל צלחת יש 4.', show: D.plates(3, 4, 66) + '<p class="mid">12 : 3 = 4</p>' },
     { do: 'חלק 30 עוגיות ל-5 צלחות.', use: W.sharer({ total: 30, groups: 5 }) },

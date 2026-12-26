@@ -1,6 +1,6 @@
 import * as D from '../assets/lib/draw.js'; import * as W from '../assets/lib/widgets.js'; import { ex, rem, col, pics, eqs } from '../assets/lib/paper.js';
 export default {
-  id: 'subtract', title: 'חיסור במאונך', blurb: 'מה עושים כשאין מספיק אחדות', cover: () => '<div class="vert" style="--n:3;width:fit-content"><span></span><span>8</span><span>2</span><span>4</span><span>−</span><span>1</span><span>1</span><span>9</span><span class="r"></span><span class="r"></span><span class="r"></span><span class="r"></span></div>',
+  id: 'subtract', title: 'חיסור במאונך', op: 'מבצע הפריטה הסודית', blurb: 'מה עושים כשאין מספיק אחדות', cover: () => '<div class="vert" style="--n:3;width:fit-content"><span></span><span>8</span><span>2</span><span>4</span><span>−</span><span>1</span><span>1</span><span>9</span><span class="r"></span><span class="r"></span><span class="r"></span><span class="r"></span></div>',
   steps: [
     { say: 'יש לך 4 אחדות, וצריך להוריד 9. אין מספיק!\nאז פורטים עשרת אחת ל-10 אחדות.', show: `<div class="cards" style="align-items:center">${D.blocks(0, 2, 4, 12)}<p class="mid">24 = 10 + 14</p>${D.blocks(0, 1, 14, 12)}</div>` },
     { pick: 'ב-{{824 − 119}} באחדות יש {{4}} למעלה ו-{{9}} למטה.\nמותר להפוך ולעשות {{9 − 4}}?', options: ['כן, זה אותו דבר', 'לא, צריך לפרוט עשרת'], answer: 1, hint: 'אם יש לך 4 סוכריות, אפשר לתת מהן 9?', why: 'מורידים תמיד את המספר התחתון מהעליון. אם אין מספיק, פורטים.' },

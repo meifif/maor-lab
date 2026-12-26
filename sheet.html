@@ -1,10 +1,10 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#f2f7fc"><link rel="icon" href="assets/icon.svg">
-<title>דף עבודה</title><link rel="stylesheet" href="assets/app.css"><link rel="stylesheet" href="assets/sheet.css"></head><body><nav class="tools"><a class="btn quiet" href="./">הביתה</a><button class="btn" type="button" onclick="print()">הדפסה</button></nav><main id="app"></main>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#141b45"><link rel="icon" href="assets/icon.svg">
+<title>דף עבודה</title><link rel="stylesheet" href="assets/app.css"><link rel="stylesheet" href="assets/sheet.css"></head><body><nav class="tools"><a class="btn quiet" href="./">לאקדמיה</a><button class="btn" type="button" onclick="print()">הדפסה</button></nav><main id="app"></main>
 <script type="module">
 // sheet.html?t=add — דף אחד; ?t=all — הכול; &answers — עם תשובות
-import topics from './topics/index.js';
+import { crest } from './assets/lib/academy.js'; import topics from './topics/index.js';
 const q = new URLSearchParams(location.search), id = q.get('t'), list = id === 'all' ? topics : topics.filter(x => x.id === id);
 if (!list.length) location.replace('./');
 const ans = q.has('answers'); document.body.classList.toggle('answers', ans); document.title = (list.length > 1 ? 'כל הדפים' : list[0]?.title) + (ans ? ' - תשובות' : '');
-document.getElementById('app').innerHTML = list.map(t => { const p = t.sheet(); return p.map((s, i) => `<article class="page" ${i ? 'style="counter-reset:ex ' + p.slice(0, i).flat().filter(x => x.startsWith('<section')).length + '"' : ''}><header><h2>${t.title}${ans ? ' (תשובות)' : ''}</h2><span>${i ? '' : 'תאריך: ____________'}</span></header>${s.join('')}${i === p.length - 1 ? '<footer>איך היה לי? הקף: &nbsp; קל &nbsp;&nbsp;&nbsp; בסדר &nbsp;&nbsp;&nbsp; קשה</footer>' : ''}</article>`).join(''); }).join('');
+document.getElementById('app').innerHTML = list.map(t => { const p = t.sheet(); return p.map((s, i) => `<article class="page" ${i ? 'style="counter-reset:ex ' + p.slice(0, i).flat().filter(x => x.startsWith('<section')).length + '"' : ''}><header>${crest(34)}<h2>${t.title}${ans ? ' (תשובות)' : ''}</h2><span>${i ? '' : `<b class="stamp">${t.op}</b>תאריך: _________`}</span></header>${s.join('')}${i === p.length - 1 ? '<footer><span>איך הייתה המשימה? &nbsp; קלה &nbsp;&nbsp; בסדר &nbsp;&nbsp; קשה</span><span>חתימת הסוכן: ________ &nbsp; חתימת המפקד: ________</span></footer>' : ''}</article>`).join(''); }).join('');
 </script></body></html>
