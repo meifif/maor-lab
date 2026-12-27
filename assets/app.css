@@ -127,3 +127,15 @@ svg text{font-family:Fredoka,Arial,sans-serif;font-weight:500;fill:var(--ink)}
 @media(max-width:640px){.sky{grid-template-columns:1fr;gap:2.6rem}.who{padding-bottom:0}.hall{grid-template-columns:1fr;justify-items:center;padding:1.3rem}.hall .owl{width:130px}.hall blockquote{font-size:1.4rem}.award{flex-direction:row}.path li{grid-template-columns:3.2rem 1fr}.path .acts{grid-column:2}.say p{font-size:1.4rem}.top h1{display:none}.cols{grid-template-columns:1.7fr 1.4fr 1.1fr;gap:5px}.pm{flex-direction:column}.exp button{width:66px}.vert{grid-template-columns:1.4rem repeat(var(--n),3.6rem)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .cols b{direction:rtl}
+
+/* שלבים וכוכבים */
+.side{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:center;direction:ltr}.side>div{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.bar.st{justify-content:flex-end;gap:.3rem;font-size:2rem;line-height:1;direction:ltr}.bar.st b{color:#cdd8e6;-webkit-text-stroke:1.5px var(--soft)}.bar.st b.on{color:var(--tap);-webkit-text-stroke:1.5px var(--ink)}
+.msg,.hall p{white-space:pre-line}.hall .lv{color:var(--tap)}
+.got{font-size:2.6rem;line-height:1;direction:ltr;margin-bottom:.8rem;color:#3b468c}.got .on{color:var(--tap)}
+.win .part{fill:var(--tap);stroke:none}.win.nxt .part{animation:none;stroke:none}
+.pips{display:flex;gap:.45rem;margin-top:.5rem}.pips a{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--line);color:var(--soft);text-decoration:none;font-weight:600;background:#fff}
+.pips .on{background:var(--ink);border-color:var(--ink);color:var(--tap)}.pips .now{background:var(--tap);border-color:var(--ink);color:var(--ink)}
+.opts.row button{font-size:1.6rem}
+.win:has(.part) text{fill:#fff;stroke:#0c1130;stroke-width:5;paint-order:stroke}
+@media(min-width:900px){.two .stage .blocks{zoom:1.35}}

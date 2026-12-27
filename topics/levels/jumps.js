@@ -1,0 +1,14 @@
+import { numline } from '../../assets/lib/draw.js';
+const line = (l, from, to, step, next) => numline({ from, to, step, jumps: l.slice(1).map((v, k) => [l[k], v]).concat(next === undefined ? [] : [[l.at(-1), next]]), dot: l.at(-1) });
+const seq = (l, d, from, to, step, i, hint) => { const a = l.at(-1) + d; return { text: 'מה המספר הבא?', eq: `${l.join(', ')}, _`, a, pic: i < 2 ? line(l, from, to, step) : '', help: line(l, from, to, step, a), hint, why: `קפצנו ${d > 0 ? 'קדימה' : 'אחורה'} ב-${Math.abs(d)}: {{${l.at(-1)} ${d > 0 ? '+' : '−'} ${Math.abs(d)} = ${a}}}` }; };
+const mk = (s, d, n = 3) => Array.from({ length: n }, (_, k) => s + k * d);
+export default [
+  { goal: 'קופצים ב-1 וב-2 עד 20', cols: 1, teach: [{ say: 'על ישר המספרים קופצים קפיצות **שוות**.\nכאן כל קפיצה היא 2: 2, 4, 6, 8.', show: line([2, 4, 6], 0, 20, 1, 8) }],
+    gen(r, i) { const d = i < 2 ? 1 : 2, s = r.int(0, d === 1 ? 14 : 12); return seq(mk(s, d), d, 0, 20, 1, i, `מ-${s} ל-${s + d} קפצנו ${d}. עכשיו עוד קפיצה כזאת.`); } },
+  { goal: 'קופצים ב-10', cols: 1, teach: [{ say: 'עוד 10 זה עוד מקל אחד.\nהעשרות גדלות ב-1, והאחדות נשארות אותו דבר: 13, 23, 33.', show: line([13, 23, 33], 0, 100, 10, 43) + '<p class="big"><span class="dt">1</span>3, <span class="dt">2</span>3, <span class="dt">3</span>3, <span class="dt">4</span>3</p>' }],
+    gen(r, i) { const s = r.int(1, 6) * 10 + (i < 2 ? 0 : r.int(1, 9)); return seq(mk(s, 10), 10, 0, 100, 10, i, 'האחדות לא משתנות. מה קורה לעשרות?'); } },
+  { goal: 'קדימה או אחורה?', cols: 1, teach: [{ say: 'לא תמיד הולכים קדימה!\nקודם שואלים: המספרים **גדלים** או **קטנים**?\nכאן הם קטנים: 20, 18, 16, 14.', show: line([20, 18, 16], 0, 20, 1, 14) }],
+    gen(r, i) { const k = [-1, -2, -10, 2, -2][i] ?? r.of([-1, -2, -10, 10]), s = Math.abs(k) === 10 ? r.int(k < 0 ? 4 : 1, k < 0 ? 9 : 6) * 10 : r.int(k < 0 ? 9 : 0, k < 0 ? 20 : 12); return seq(mk(s, k), k, 0, Math.abs(k) === 10 ? 100 : 20, Math.abs(k) === 10 ? 10 : 1, i, `מ-${s} ל-${s + k}: גדלנו או קטנו? ובכמה?`); } },
+  { goal: 'קופצים במספרים עם מאות', cols: 1, teach: [{ say: 'גם כאן: עוד 10 משנה רק את העשרות.\nעוד 100 משנה רק את המאות.', show: '<p class="big">3<span class="dt">2</span>1, 3<span class="dt">3</span>1, 3<span class="dt">4</span>1</p><p class="big"><span class="dh">3</span>21, <span class="dh">4</span>21, <span class="dh">5</span>21</p>' }, { say: 'אחרי 390 בא 400: 9 עשרות ועוד עשרת הן מאה חדשה.', show: line([370, 380, 390], 350, 430, 10, 400) }],
+    gen(r, i) { const h = r.int(1, 5) * 100; if (i === 1 || i === 4) { const s = h + r.int(1, 99); return seq(mk(s, 100), 100, 0, 1000, 100, 0, 'רק המאות גדלות. העשרות והאחדות נשארות.'); } const s = h + (i > 2 ? 70 : r.int(1, 4) * 10) + (i > 1 && i < 3 ? r.int(1, 9) : 0); return seq(mk(s, 10), 10, h, h + 120, 10, i, i > 2 ? '9 עשרות ועוד עשרת הן מאה חדשה.' : 'המאות והאחדות נשארות. העשרות גדלות ב-1.'); } },
+];

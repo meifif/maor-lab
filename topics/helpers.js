@@ -1,5 +1,7 @@
 import * as D from '../assets/lib/draw.js'; import * as W from '../assets/lib/widgets.js'; import { ex, eqs, rem, lines } from '../assets/lib/paper.js';
+import levels from './levels/helpers.js';
 export default {
+  levels,
   id: 'helpers', title: 'תרגיל פתור שעוזר', op: 'מבצע הרמז הכפול', blurb: 'פותרים מהר בעזרת מה שכבר יודעים', cover: () => '<p class="mid">145 + 87 = 232<br>146 + 86 = ?</p>',
   steps: [
     { say: 'תרגיל שכבר פתרת יכול לפתור תרגיל חדש.\nשואלים: מה השתנה, ומה נשאר?', show: '<p class="mid">20 + 5 = 25</p><p class="mid">21 + 5 = 26</p><p class="cap">הוספנו 1, אז גם הסכום גדל ב-1.</p>' },

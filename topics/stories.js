@@ -1,6 +1,8 @@
 import * as D from '../assets/lib/draw.js'; import * as W from '../assets/lib/widgets.js'; import { ex, rem, story, B, squares } from '../assets/lib/paper.js';
 const two = D.bar({ total: 110, parts: [[30, 30], [23, 23], [57, '?', '?']] });
+import levels from './levels/stories.js';
 export default {
+  levels,
   id: 'stories', title: 'שאלות מילוליות', op: 'מבצע הבלש', blurb: 'קודם מציירים, אחר כך בוחרים תרגיל', cover: () => D.bar({ total: 110, parts: [[30, 30], [23, 23], [57, '?', '?']], w: 420 }),
   steps: [
     { say: 'לא ממהרים לחבר את המספרים!\n1. מה קורה בסיפור?\n2. מציירים.\n3. בוחרים תרגיל.\n4. בודקים אם זה הגיוני.', show: two + '<p class="cap">הציור מראה מה השלם, מה יודעים, ומה חסר.</p>' },

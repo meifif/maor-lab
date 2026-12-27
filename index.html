@@ -1,13 +1,13 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#141b45"><link rel="icon" href="assets/icon.svg">
 <title>אקדמיית האלופים</title><link rel="stylesheet" href="assets/app.css"></head><body class="home"><div id="app"></div>
 <script type="module">
-import topics from './topics/index.js'; import { count, markDone, read } from './assets/lib/store.js'; import { AGENT, building, medal, owl, rank, summons } from './assets/lib/academy.js';
-const done = read(), app = document.getElementById('app'), next = topics.find(t => !done[t.id]), n = count(topics), r = rank(n, topics.length);
-const left = !next ? 'כל החלונות דולקים.' : r.left === 1 ? `עוד מדליה אחת לדרגה: ${r.next}` : `עוד ${r.left} מדליות לדרגה: ${r.next}`;
-const row = (t, i) => `<li class="${done[t.id] ? 'done' : ''}">${medal(i + 1, 46, !done[t.id])}<div><b>${t.op}</b><small>${t.title}: ${t.blurb}</small></div><div class="acts"><a class="btn" href="lesson.html?t=${t.id}">${done[t.id] ? 'שוב' : 'למשימה'}</a><a class="btn quiet" href="sheet.html?t=${t.id}">דף עבודה</a></div></li>`;
+import topics from './topics/index.js'; import { count, markDone, nextLevel, read, starsOf, total } from './assets/lib/store.js'; import { AGENT, building, medal, owl, rank, summons } from './assets/lib/academy.js'; import { NAMES } from './assets/lib/practice.js';
+const done = read(), app = document.getElementById('app'), next = topics.find(t => nextLevel(done, t)), r = rank(total(done, topics), topics.length * 5), nl = next && nextLevel(done, next);
+const left = !r.next ? 'כל החלונות דולקים.' : `עוד ${r.left === 1 ? 'כוכב אחד' : `${r.left} כוכבים`} לדרגה: ${r.next}`;
+const row = (t, i) => { const n = nextLevel(done, t); return `<li>${medal(i + 1, 46, !done[t.id])}<div><b>${t.op}</b><small>${t.title}: ${t.blurb}</small><div class="pips">${[1, 2, 3, 4, 5].map(l => { const on = done[`${t.id}.${l}`]; return `<a class="${on ? 'on' : l === n ? 'now' : ''}" href="lesson.html?t=${t.id}&l=${l}" aria-label="שלב ${l}, ${NAMES[l - 1]}${on ? ', הושלם' : ''}">${on ? '★' : l}</a>`; }).join('')}</div></div><div class="acts"><a class="btn quiet" href="sheet.html?t=${t.id}&l=${n || 5}">דף עבודה</a></div></li>`; };
 app.innerHTML = `<section class="night"><div class="wrap sky"><div class="who"><h1>אקדמיית האלופים</h1><p class="agent">סוכן ${AGENT}</p><p class="rank">${r.name}</p><p>${left}</p>
-${next ? `<a class="btn" href="lesson.html?t=${next.id}">${n ? 'למשימה הבאה' : 'למשימה הראשונה'}</a><p class="nm">${next.op}</p>` : '<a class="btn" href="certificate.html">התעודה שלי</a>'}</div><div class="hqw">${owl('', 92)}${building(topics, done, next?.id)}</div></div></section>
+${next ? `<a class="btn" href="lesson.html?t=${next.id}&l=${nl}">לאימון של היום</a><p class="nm">${next.op}, שלב ${nl}: ${NAMES[nl - 1]}</p>` : ''}${count(topics) === topics.length ? '<p><a class="btn quiet" href="certificate.html">התעודה שלי</a></p>' : ''}</div><div class="hqw">${owl('', 92)}${building(topics, t => starsOf(done, t), next?.id)}</div></div></section>
 <div class="wrap"><h3>המשימות</h3><ol class="path">${topics.map(row).join('')}</ol><p class="foot"><button type="button" class="link" id="again">לקרוא שוב את הזימון</button><a href="parents.html">להורים: הדפסה ותשובות</a></p></div>`;
-document.getElementById('again').onclick = () => summons();
-if (!done['_summons']) summons(() => markDone('_summons'));
+const old = !!done._summons && !done._levels; document.getElementById('again').onclick = () => summons();
+if (!done._levels) summons(() => { markDone('_summons'); markDone('_levels'); }, old);
 </script></body></html>

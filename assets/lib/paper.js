@@ -13,8 +13,8 @@ export const seq = (given, blanks) => { const d = given[1] - given[0]; blanks.fo
 export const lines = (n, ans = '') => `<div class="ln">${Array.from({ length: n }, (_, i) => `<i>${i ? '' : `<span class="ans">${fmt(ans)}</span>`}</i>`).join('')}</div>`;
 export const squares = (rows, cols = 24) => `<div class="sqs" style="height:${rows * .7}cm;width:${cols * .7}cm"></div>`;
 export const col = (a, b, op = '+') => { // תרגיל במאונך עם משבצות
-  const r = op === '+' ? a + b : a - b, f = x => String(x).padStart(3, ' ').split(''); checks.push([`${a} ${op} ${b} = _`, r]);
-  return `<div class="col"><span></span>${'<u></u>'.repeat(3)}<span></span>${f(a).map(x => `<b>${x}</b>`).join('')}<span>${op}</span>${f(b).map(x => `<b>${x}</b>`).join('')}<span class="z"></span>${f(r).map(x => `<b class="z q"><i class="ans">${x}</i></b>`).join('')}</div>`;
+  const r = op === '+' ? a + b : a - b, n = Math.max(...[a, b, r].map(x => String(x).length)), f = x => String(x).padStart(n, ' ').split(''); checks.push([`${a} ${op} ${b} = _`, r]);
+  return `<div class="col" style="--n:${n}"><span></span>${'<u></u>'.repeat(n)}<span></span>${f(a).map(x => `<b>${x}</b>`).join('')}<span>${op}</span>${f(b).map(x => `<b>${x}</b>`).join('')}<span class="z"></span>${f(r).map(x => `<b class="z q"><i class="ans">${x}</i></b>`).join('')}</div>`;
 };
 export const story = (text, ans, { unit = '', rows = 4 } = {}) => `<div class="st"><p>${fmt(text)}</p><p class="hint">ציור ותרגיל:</p>${squares(rows)}<p>תשובה: ${B(ans, 5)} ${unit}</p></div>`;
 export const circle = (opts, right) => `<span class="ci">${opts.map((o, i) => `<span class="${[].concat(right).includes(i) ? 'yes' : ''}">${fmt(o)}</span>`).join('')}</span>`;

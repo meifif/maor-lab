@@ -1,6 +1,8 @@
 import * as D from '../assets/lib/draw.js'; import * as W from '../assets/lib/widgets.js'; import { ex, eqs, rem, seq } from '../assets/lib/paper.js';
 const L = D.numline({ from: 450, to: 520, step: 10, jumps: [[457, 467, '+10'], [467, 477, '+10'], [477, 487, '+10']], dot: 487 });
+import levels from './levels/jumps.js';
 export default {
+  levels,
   id: 'jumps', title: 'קפיצות על ישר המספרים', op: 'מבצע קפיצת הצפרדע', blurb: 'עוד 10, פחות 100, וסדרות', cover: () => D.numline({ from: 0, to: 50, step: 10, w: 420, h: 150, jumps: [[0, 10, '+10'], [10, 20, '+10'], [20, 30, '+10']], dot: 30 }),
   steps: [
     { say: 'עוד 10 זה עוד עשרת אחת.\nמשתנה הספרה של העשרות, והאחדות נשארות אותו דבר.', show: L + '<p class="mid">457, 467, 477, 487</p>' },

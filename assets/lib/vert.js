@@ -1,0 +1,2 @@
+// תרגיל במאונך להצגה בהסבר
+export const vert = (a, b, op, res = '', carry = '') => { const n = Math.max(String(a).length, String(b).length, res.length), c = x => String(x).padStart(n, ' ').split('').map(y => `<span>${y}</span>`).join(''); return `<div class="vert" style="--n:${n};width:fit-content">${carry ? `<span></span>${carry.padEnd(n, ' ').split('').map(y => `<span class="c">${y}</span>`).join('')}` : ''}<span></span>${c(a)}<span>${op}</span>${c(b)}<span class="r"></span>${c(res).replaceAll('<span>', '<span class="r">')}</div>`; };

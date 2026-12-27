@@ -20,7 +20,7 @@ body{background:#dfe8f0}
 .bl{display:inline-block;border-bottom:1.8px solid var(--ink);text-align:center;height:1.35em;vertical-align:bottom;font-style:normal}
 .ans{visibility:hidden;color:#b0128a;font-style:normal;font-weight:600}
 .answers .ans{visibility:visible}
-.col{display:inline-grid;direction:ltr;grid-template-columns:7mm repeat(3,9mm);font-size:17pt;font-weight:500;text-align:center;line-height:9mm}
+.col{display:inline-grid;direction:ltr;grid-template-columns:7mm repeat(var(--n,3),9mm);font-size:17pt;font-weight:500;text-align:center;line-height:9mm}
 .col u{height:6mm;width:6mm;margin:0 auto 1mm;border:1px dashed var(--soft);border-radius:3px}
 .col b{height:9mm;font-weight:500;border:.5px solid var(--line)}
 .col .z{border-top:2.5px solid var(--ink)}.col .q{height:10mm}
@@ -43,3 +43,10 @@ body{background:#dfe8f0}
 @media screen and (min-width:600px) and (max-width:820px){#app{zoom:.9}}
 .pic .blocks>div:not([style]){flex-wrap:nowrap}
 .low svg{height:25mm;width:auto}.pic.low svg{height:19mm}
+/* דף שלב: מעט תרגילים, הרבה מקום */
+.lvl{font-size:14.5pt}.goal{font-size:15pt}
+.its{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:4mm 8mm}.it{display:flex;flex-direction:column;align-items:center;gap:1.5mm;text-align:center}.it .eq{font-size:19pt}.it .pp{display:flex;flex-direction:column;align-items:center;gap:1.5mm;max-width:100%}
+.it .pp svg{max-height:23mm;width:auto}.it .pp .blocks svg,.it .pp svg[style*=cm]{max-height:none}.it .pp .blocks{gap:6px}.it .pp svg[style*=cm]{height:auto;max-width:none}
+.it .side{gap:5mm;flex-wrap:nowrap}.it .mid{font-size:14pt}.demo .it{flex:none;max-width:115mm}.demo>p{flex:1}
+.solved .ans{visibility:visible}.solved .ci>.yes{border-color:#b0128a}.lvl .ci{font-size:17pt;justify-content:center}
+.lvl{gap:2mm}

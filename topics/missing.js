@@ -1,5 +1,7 @@
 import * as D from '../assets/lib/draw.js'; import * as W from '../assets/lib/widgets.js'; import { ex, eqs, rem, squares } from '../assets/lib/paper.js';
+import levels from './levels/missing.js';
 export default {
+  levels,
   id: 'missing', title: 'המספר החסר', op: 'מבצע המספר הנעלם', blurb: 'שלם, חלקים, ומה שחסר', cover: () => D.bar({ total: 100, parts: [[60, 60], [40, '?', '?']], w: 420 }),
   steps: [
     { say: 'מספר שלם בנוי מחלקים.\nיודעים את השלם וחלק אחד? אפשר למצוא את החלק השני.', show: D.bar({ total: 12, parts: [[8, 8], [4, '?', '?']] }) + '<p class="mid">8 + ? = 12</p><p class="mid">12 − 8 = 4</p>' },

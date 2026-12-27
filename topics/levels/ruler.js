@@ -1,0 +1,8 @@
+import { ruler } from '../../assets/lib/draw.js';
+const q = (a, b, r, i, hops = 0) => { const kind = r.of(['pencil', 'key']), n = b - a; return { text: 'מה האורך?', unit: 'ס"מ', eq: '_', a: n, pic: ruler({ cm: 11, a, b, kind, hops }), help: ruler({ cm: 11, a, b, kind, hops: n }), ppic: ruler({ cm: 11, a, b, kind, hops, real: true, guides: false }), phelp: ruler({ cm: 11, a, b, kind, hops: n, real: true, guides: false }), hint: a ? `הוא מתחיל ב-${a}, לא ב-0. ספור את הקפיצות.` : 'הוא מתחיל ב-0. איפה הוא נגמר?', traps: a ? { [Math.floor(b)]: 'שם הוא נגמר. אבל איפה הוא התחיל?' } : {}, why: a ? `סופרים קפיצות מ-${a} עד ${b}: ${n} ס"מ.` : `מתחיל ב-0 ונגמר ב-${b}: ${n} ס"מ.` }; };
+export default [
+  { goal: 'מתחילים מ-0', cols: 1, n: [1, 2], teach: [{ say: 'כשמתחילים ב-0, קל:\nהמספר בסוף הוא האורך.', show: ruler({ cm: 11, a: 0, b: 5, hops: 5 }) }], gen: (r, i) => q(0, r.int(2, 9), r, i) },
+  { goal: 'סופרים קפיצות', cols: 1, n: [1, 2], teach: [{ say: 'מתחיל ב-1? סופרים קפיצות.\nמ-1 עד 5 יש 4 קפיצות, אז האורך 4.', show: ruler({ cm: 11, a: 1, b: 5, hops: 4 }) }], gen: (r, i) => { const a = i < 2 ? 1 : 2, n = r.int(2, 6); return q(a, a + n, r, i, i < 3 ? n : 0); } },
+  { goal: 'לא מתחילים מ-0', cols: 1, n: [1, 2], teach: [{ say: 'עכשיו אתה מצייר את הקפיצות בדמיון.\nמ-3 עד 8: 5 קפיצות. וגם {{8 − 3 = 5}}.', show: ruler({ cm: 11, a: 3, b: 8, hops: 5 }) }], gen: (r, i) => { const a = r.int(1, i < 2 ? 2 : 5); return q(a, a + r.int(2, 6), r, i); } },
+  { goal: 'מתחילים באמצע', cols: 1, n: [1, 2], teach: [{ say: 'מתחיל באמצע, בין 1 ל-2? זה לא משנה!\nעדיין סופרים קפיצות שלמות.', show: ruler({ cm: 11, a: 1.5, b: 6.5, hops: 5 }) }], gen: (r, i) => { const a = (i < 1 ? r.int(1, 4) : r.int(1, 4) + .5); return q(a, a + r.int(2, 6), r, i); } },
+];

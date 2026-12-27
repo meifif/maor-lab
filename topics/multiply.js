@@ -1,5 +1,7 @@
 import * as D from '../assets/lib/draw.js'; import * as W from '../assets/lib/widgets.js'; import { ex, eqs, rem, pics, B, circle, eq } from '../assets/lib/paper.js';
+import levels from './levels/multiply.js';
 export default {
+  levels,
   id: 'multiply', title: 'מה זה כפל', op: 'מבצע צלחות ועוגיות', blurb: 'קבוצות שוות, ואיך מפרקים כפל קשה', cover: () => D.plates(3, 4, 56),
   steps: [
     { say: 'כפל הוא קיצור לחיבור של קבוצות **שוות**.\n3 צלחות, ובכל אחת 4 עוגיות: {{3 × 4}}.', show: D.plates(3, 4, 66) + '<p class="mid">4 + 4 + 4 = 12<br>3 × 4 = 12</p>' },

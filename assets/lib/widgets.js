@@ -41,13 +41,13 @@ export const hopper = ({ start, target, hops, from, to, step = 10, labelStep = s
 };
 
 // פותרים במאונך עמודה אחר עמודה. מקלידים את תוצאת העמודה, והכלי רושם ומעביר
-export const column = ({ a, b, op = '+' }) => ({ stage, ctl, say, ok, pad }) => {
-  const n = 3, A = String(a).padStart(n, ' ').split(''), B = String(b).padStart(n, ' ').split(''), R = Array(n).fill(''), C = Array(n).fill(''), old = Array(n).fill(false);
-  const top = A.map(Number); let i = n - 1, phase = 'calc'; const nm = ['מאות', 'עשרות', 'אחדות'];
+export const column = ({ a, b, op = '+' }) => ({ stage, ctl, say, ok, pad, miss }) => {
+  const n = Math.max(...[a, b, op === '+' ? a + b : a - b].map(x => String(x).length)), A = String(a).padStart(n, ' ').split(''), B = String(b).padStart(n, ' ').split(''), R = Array(n).fill(''), C = Array(n).fill(''), old = Array(n).fill(false);
+  const top = A.map(Number); let i = n - 1, phase = 'calc'; const nm = ['מאות', 'עשרות', 'אחדות'].slice(-n), hue = 'hto'.slice(-n);
   const box = el('', 'vert'); box.style.setProperty('--n', n); stage.append(box); const ask = el('', 'say cap'); ctl.append(ask); const p = pad(check); ctl.append(p.el);
   const lend = btn('לפרוט עשרת', () => { top[i - 1]--; top[i] += 10; old[i - 1] = old[i] = true; C[i - 1] = top[i - 1]; C[i] = top[i]; say(`עשרת אחת הפכה ל-10 אחדות. עכשיו יש ${top[i]} אחדות.`); prompt(); }); ctl.append(lend);
   function draw() {
-    box.innerHTML = '<span></span>' + nm.map((x, j) => `<span class="hd d${'hto'[j]}">${x}</span>`).join('') + '<span></span>' + C.map(x => `<span class="c">${x}</span>`).join('') +
+    box.innerHTML = '<span></span>' + nm.map((x, j) => `<span class="hd d${hue[j]}">${x}</span>`).join('') + '<span></span>' + C.map(x => `<span class="c">${x}</span>`).join('') +
       '<span></span>' + A.map((x, j) => `<span class="${j === i ? 'now' : ''}">${old[j] ? `<s>${x}</s>` : x}</span>`).join('') + `<span>${op}</span>` + B.map((x, j) => `<span class="${j === i ? 'now' : ''}">${x}</span>`).join('') +
       '<span class="r"></span>' + R.map(x => `<span class="r">${x}</span>`).join('');
   }
@@ -58,7 +58,7 @@ export const column = ({ a, b, op = '+' }) => ({ stage, ctl, say, ok, pad }) => 
     ask.innerHTML = `<p>${need ? fmt(`${nm[i]}: יש רק {{${top[i]}}} וצריך להוריד {{${bv()}}}. מה עושים?`) : fmt(`${nm[i]}: כמה זה {{${expr()}}}?`)}</p>`;
   }
   function check(v) {
-    const w = want(); if (v !== w) { say(`לא בדיוק. חשב שוב: {{${expr()}}}`); p.clear(); return; }
+    const w = want(); if (v !== w) { miss?.(); say(`לא בדיוק. חשב שוב: {{${expr()}}}`); p.clear(); return; }
     p.clear(); R[i] = w % 10; let t = `כותבים ${w % 10} מתחת ל${nm[i]}.`;
     if (w > 9 && i) { C[i - 1] = 1; t = `{{${w}}} זה עשר ועוד ${w % 10}. כותבים ${w % 10}, ומעבירים 1 ל${nm[i - 1]}.`; }
     i--; if (i < 0) { p.el.hidden = lend.hidden = true; ask.innerHTML = ''; draw(); return ok(`{{${a} ${op} ${b} = ${op === '+' ? a + b : a - b}}}. פתרת עמודה אחרי עמודה!`); }

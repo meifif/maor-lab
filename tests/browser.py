@@ -1,9 +1,16 @@
-"""פותר כל שיעור מהתחלה ועד הסוף בדפדפן, ובודק שכל דף עבודה נכנס לעמוד A4.
+"""עובר את כל 5 השלבים בכל נושא בדפדפן, ובודק שכל דף עבודה נכנס לעמוד A4.
 הרצה: npm start בחלון אחד, ואז python3 tests/browser.py (צריך playwright)"""
 import re, sys
 from playwright.sync_api import sync_playwright
 U = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8000/'
 VIEWS = [(1180, 760), (800, 1230), (390, 780)]
+DRILL = r"""async wrong => { // עונה על שאלת אימון אחת. wrong: קודם טועה
+ const q = x => [...document.querySelectorAll(x)], s = document.getElementById('app').step, next = () => q('.nav button')[1]; if (!next()) return 'end';
+ const type = n => { for (const c of String(n)) q('.pad button').find(b => b.textContent === c).click(); q('.pad .ok')[0].click(); };
+ if (s.ask) { if (wrong) type(s.answer + 1), type(s.answer + 2); type(s.answer); } else if (s.pick) { if (wrong) q('.opts button')[s.answer ? 0 : 1].click(); q('.opts button')[s.answer].click(); }
+ else if (s.use) { if (wrong) for (let i = 0; i < 3; i++) { const l = q('.ctl>.btn').find(b => /לפרוט/.test(b.textContent) && !b.hidden); if (l) l.click(); type(77); } for (let k = 0; k < 9 && next().disabled; k++) { const l = q('.ctl>.btn').find(b => /לפרוט/.test(b.textContent) && !b.hidden); if (l) l.click(); type(eval(q('.ctl .say .m')[0].textContent.replace('−', '-'))); } }
+ if (next().disabled) return 'לא נפתר: ' + (s.ask || s.pick || s.do); const wide = document.documentElement.scrollWidth > innerWidth ? 'רחב: ' + (s.ask || s.pick || s.do) : ''; next().click(); return wide;
+}"""
 SOLVE = r"""async ([id, i]) => {
  const t = (await import(new URL('topics/index.js', document.baseURI))).default.find(x => x.id === id), s = t.steps[i], q = x => [...document.querySelectorAll(x)], tap = b => b.click();
  const by = r => q('.stage button,.ctl button').find(b => r.test(b.textContent) && !b.disabled && !b.hidden), type = n => { for (const c of String(n)) tap(q('.pad button').find(b => b.textContent === c)); tap(q('.pad .ok')[0]); };
@@ -31,16 +38,26 @@ with sync_playwright() as p:
         pg = b.new_page(viewport={'width': w, 'height': h}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(U); ids = pg.evaluate("import('./topics/index.js').then(m => m.default.map(t => [t.id, t.steps.length]))")
         for id, n in ids:
-            pg.goto(f'{U}lesson.html?t={id}'); pg.click('.go')
+            for l in (1, 2, 3, 4):
+                for wrong in ((True, False) if w == 1180 else (False,)):
+                    pg.goto(f'{U}lesson.html?t={id}&l={l}'); pg.click('.go'); k = 0
+                    while pg.locator('.nav button').count() and k < 25:
+                        r = pg.evaluate(DRILL, wrong); k += 1
+                        if r and r != 'end': bad += 1; print(w, id, l, r)
+                        if r and r.startswith('לא'): break
+                    title = pg.locator('.hall h2').text_content(timeout=2000) if pg.locator('.hall h2').count() else '?'
+                    if ('הושלם' in title) == wrong: bad += 1; print(w, id, l, 'סיום לא צפוי', wrong, title)
+            pg.goto(f'{U}lesson.html?t={id}&l=5'); pg.click('.go')
             for i in range(n):
                 r = pg.evaluate(SOLVE, [id, i])
                 if r: bad += 1; print(w, id, i, r)
                 if r and r != 'רחב מהמסך': break
         pg.goto(U); done = pg.locator('.win.lit').count(); print(f'{w}x{h}: {done}/{len(ids)} שיעורים הושלמו', errs or ''); bad += len(errs) + (done != len(ids))
     pg = b.new_page()
-    for a in ('', '&answers'):
-        pg.goto(f'{U}sheet.html?t=all{a}'); pg.wait_for_selector('.page')
-        for i, t, y, x in pg.evaluate("[...document.querySelectorAll('.page')].map((p, i) => [i + 1, p.querySelector('h2').textContent, p.scrollHeight - p.clientHeight, p.scrollWidth - p.clientWidth])"):
-            if y > 0 or x > 0: bad += 1; print('דף גולש', i, t, y, x)
+    for id, _ in ids:
+        for x in ['&l=all&s=%d%s' % (s, a) for s in (1, 2, 3, 4) for a in ('', '&answers')] + ['&l=5&p=2']:
+            pg.goto(f'{U}sheet.html?t={id}{x}'); pg.wait_for_selector('.page')
+            for i, y, z in pg.evaluate("[...document.querySelectorAll('.page')].map((p, i) => [i + 1, p.scrollHeight - p.clientHeight, p.scrollWidth - p.clientWidth])"):
+                if y > 0 or z > 0: bad += 1; print('דף גולש', id, x, i, y, z)
     b.close()
 print('תקין' if not bad else f'{bad} בעיות'); sys.exit(bool(bad))

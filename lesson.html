@@ -1,7 +1,7 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#141b45"><link rel="icon" href="assets/icon.svg">
 <title>שיעור</title><link rel="stylesheet" href="assets/app.css"></head><body><div class="lesson" id="app"></div>
 <script type="module">
-import topics from './topics/index.js'; import { play } from './assets/lib/player.js';
-const t = topics.find(x => x.id === new URLSearchParams(location.search).get('t'));
-if (t) { document.title = t.title; play(document.getElementById('app'), t, topics); } else location.replace('./');
+import topics from './topics/index.js'; import { nextLevel, read } from './assets/lib/store.js'; import { play } from './assets/lib/player.js';
+const q = new URLSearchParams(location.search), t = topics.find(x => x.id === q.get('t'));
+if (t) { document.title = t.title; play(document.getElementById('app'), t, topics, Math.min(5, Math.max(1, Number(q.get('l')) || nextLevel(read(), t) || 5))); } else location.replace('./');
 </script></body></html>

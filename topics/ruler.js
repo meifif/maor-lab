@@ -1,7 +1,9 @@
 import * as D from '../assets/lib/draw.js'; import * as W from '../assets/lib/widgets.js'; import { ex, rem, B, lines } from '../assets/lib/paper.js';
 const m = (a, b, kind) => `<div class="rl">${D.ruler({ cm: 13, a, b, kind, real: true, guides: false })}<p>האורך: ${B(b - a, 3)} ס"מ</p></div>`;
 const seg = n => `<div class="rl sg"><svg width="${n}cm" height="16" style="width:${n}cm;max-width:none"><path d="M1 1v14" stroke="var(--ink)" stroke-width="2"/><path d="M0 8h600" stroke="var(--ink)" stroke-width="3"/></svg><p>${B(n, 3)} ס"מ</p></div>`;
+import levels from './levels/ruler.js';
 export default {
+  levels,
   id: 'ruler', title: 'מודדים בסרגל', op: 'מבצע המפתח', blurb: 'גם כשלא מתחילים מ-0', cover: () => D.ruler({ cm: 7, a: 1, b: 6, u: 50 }),
   steps: [
     { say: 'אורך הוא כמה סנטימטרים יש מההתחלה ועד הסוף.\nאם מתחילים ב-0, קל: המספר בסוף הוא האורך.', show: D.ruler({ cm: 10, a: 0, b: 6, hops: 6 }) },

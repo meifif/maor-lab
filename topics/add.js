@@ -1,7 +1,9 @@
 import * as D from '../assets/lib/draw.js'; import * as W from '../assets/lib/widgets.js'; import { ex, rem, col, pics } from '../assets/lib/paper.js';
 const v = (a, b, bad) => `<div class="vert" style="--n:3;width:fit-content"><span></span>${a.map(x => `<span>${x}</span>`).join('')}<span>+</span>${b.map(x => `<span>${x}</span>`).join('')}<span class="r"></span><span class="r"></span><span class="r"></span><span class="r"></span></div>`;
 export const vert = v;
+import levels from './levels/add.js';
 export default {
+  levels,
   id: 'add', title: 'חיבור במאונך', op: 'מבצע המגדל', blurb: 'מסדרים עמודות ומעבירים עשרת', cover: () => v([1, 4, 6], ['', 8, 6]),
   steps: [
     { say: 'במאונך כותבים אחדות מתחת לאחדות, עשרות מתחת לעשרות.\nמתחילים תמיד מהאחדות, בצד ימין.', show: `<div class="cards" style="align-items:center">${v([1, 4, 6], ['', 8, 6])}${D.blocks(1, 4, 6, 6)}${D.blocks(0, 8, 6, 6)}</div>` },

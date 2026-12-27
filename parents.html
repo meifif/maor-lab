@@ -1,11 +1,12 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#141b45"><link rel="icon" href="assets/icon.svg">
 <title>להורים</title><link rel="stylesheet" href="assets/app.css"></head><body class="home"><div class="wrap"><p><a class="btn quiet" href="./">לאקדמיה</a></p><h1>להורים</h1>
-<p>כל יום נושא אחד: קודם השיעור בטאבלט, ואחריו דף העבודה עם עיפרון.</p>
-<p>בהדפסה בוחרים A4 וגודל 100%, כדי שהסרגלים בדפים יצאו באורך אמיתי.</p>
-<p>כל משימה נפתחת ונסגרת בהצהרת האלוף, בקול. אחרי דף העבודה המפקד חותם בתחתית הדף.</p>
-<p>המדליות והדרגה נשמרות רק בדפדפן שבו נעשה השיעור.</p>
-<h3>דפים ותשובות</h3><ol class="path" id="l"></ol><p class="foot"><a href="sheet.html?t=all">כל דפי העבודה ברצף, להדפסה אחת</a><br><a href="certificate.html?parent">תעודת אלוף האלופים, להדפסה לטקס הסיום</a></p></div>
+<p>כל משימה בנויה מ-5 שלבים, מבסיס קל ועד רמת המבחן. ביום עושים שלב אחד: אימון קצר בטאבלט, ואז דף עבודה קצר.</p>
+<p>עוברים שלב אחרי 5 כוכבים. כוכב מקבלים על תשובה נכונה בניסיון הראשון. אחרי טעות מופיעים ציור והסבר, והתרגיל הבא קל יותר.</p>
+<p>אם קשה, האימון נעצר לבד ומציע לחזור לשלב קל יותר. זה חלק מהדרך, לא כישלון.</p>
+<p>אם הדף בעיפרון היה קשה, לא עוברים שלב. מדפיסים "תרגילים אחרים" מאותו שלב ומנסים שוב למחרת.</p>
+<p>בהדפסה בוחרים A4 וגודל 100%, כדי שהסרגלים יצאו באורך אמיתי. ההתקדמות נשמרת רק בדפדפן שבו נעשה האימון.</p>
+<h3>דפי עבודה לפי שלב</h3><ol class="path" id="l"></ol><p class="foot"><a href="certificate.html?parent">תעודת אלוף האלופים, להדפסה לטקס הסיום</a></p></div>
 <script type="module">
-import topics from './topics/index.js';
-document.getElementById('l').innerHTML = topics.map((t, i) => `<li><span class="num">${i + 1}</span><div><b>${t.title}</b><small>${['', 'עמוד אחד', 'שני עמודים'][t.sheet().length]}</small></div><div class="acts"><a class="btn quiet" href="sheet.html?t=${t.id}">דף עבודה</a><a class="btn quiet" href="sheet.html?t=${t.id}&answers">תשובות</a></div></li>`).join('');
+import topics from './topics/index.js'; import { read } from './assets/lib/store.js'; const d = read();
+document.getElementById('l').innerHTML = topics.map((t, i) => `<li><span class="num">${i + 1}</span><div><b>${t.title}</b><small>${t.levels.map(l => l.goal).join('. ')}. רמת המבחן.</small><div class="pips">${[1, 2, 3, 4, 5].map(l => `<a class="${d[`${t.id}.${l}`] ? 'on' : ''}" href="sheet.html?t=${t.id}&l=${l}" aria-label="דף לשלב ${l}">${l}</a>`).join('')}</div></div><div class="acts"><a class="btn quiet" href="sheet.html?t=${t.id}&l=all">כל השלבים</a></div></li>`).join('');
 </script></body></html>

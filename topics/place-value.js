@@ -1,5 +1,7 @@
 import * as D from '../assets/lib/draw.js'; import * as W from '../assets/lib/widgets.js'; import { ex, eqs, rem, pics, B, circle, lines } from '../assets/lib/paper.js';
+import levels from './levels/place-value.js';
 export default {
+  levels,
   id: 'place-value', title: 'מאות, עשרות ואחדות', op: 'מבצע צופן המספרים', blurb: 'כמה שווה כל ספרה במספר', cover: () => D.blocks(2, 4, 7, 9),
   steps: [
     { say: 'כל מספר בנוי מקוביות.\n[[427]] זה 4 מאות, 2 עשרות ו-7 אחדות.', show: D.blocks(4, 2, 7, 11) + '<p class="big"><span class="dh">400</span> + <span class="dt">20</span> + <span class="do">7</span></p>' },
