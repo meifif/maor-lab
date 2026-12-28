@@ -139,3 +139,4 @@ svg text{font-family:Fredoka,Arial,sans-serif;font-weight:500;fill:var(--ink)}
 .opts.row button{font-size:1.6rem}
 .win:has(.part) text{fill:#fff;stroke:#0c1130;stroke-width:5;paint-order:stroke}
 @media(min-width:900px){.two .stage .blocks{zoom:1.35}}
+.novoice{font-size:1.1rem;background:var(--k2);color:var(--ink);border-radius:12px;padding:.5rem .8rem;margin-inline-end:.6rem}

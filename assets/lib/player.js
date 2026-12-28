@@ -1,6 +1,7 @@
 // מנגן שיעור: מסך אחד בכל פעם.
 // סוגי צעדים: {say, show} הסבר | {do, use: כלי} משימה | {ask, answer, hint, why, traps} מקלידים | {pick, options, answer, hint, why} בוחרים
-import { btn, el, fmt, speakable } from './text.js';
+import { btn, el, fmt } from './text.js';
+import { ear, hush } from './voice.js';
 import { has, markDone, nextLevel, read, total } from './store.js';
 import { NAMES, NEED, session } from './practice.js';
 import { OATH, crest, medal, owl, rank, stars } from './academy.js';
@@ -22,7 +23,6 @@ export function play(root, topic, topics, lvl) {
   const steps = L ? [...L.teach] : [...topic.steps]; let i = 0, ac; const solved = new Set();
   const top = el(`<a class="btn quiet" href="./">לאקדמיה</a>${crest(38)}<h1>${topic.title}</h1><div class="bar" role="img"></div>`, 'top'), main = document.createElement('main'), nav = el('', 'nav'); root.append(top, main, nav);
 
-  const ear = text => { const voice = globalThis.speechSynthesis; if (!voice) return ''; const b = btn('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>', () => { voice.cancel(); const u = new SpeechSynthesisUtterance(speakable(text)); u.lang = 'he-IL'; u.rate = .9; const w = voice.getVoices().find(x => /^(he|iw)/.test(x.lang)); if (w) u.voice = w; voice.speak(u); }, 'ear'); b.setAttribute('aria-label', 'להקריא לי'); return b; };
 
   // תדרוך: הינשוף מציג את המשימה, ואומרים בקול את הצהרת האלוף
   function brief() {
@@ -31,7 +31,7 @@ export function play(root, topic, topics, lvl) {
   }
 
   function render() {
-    ac?.abort(); ac = new AbortController(); speechSynthesis?.cancel?.(); const s = steps[i], drill = !!run; root.step = s; // לבדיקות אוטומטיות
+    ac?.abort(); ac = new AbortController(); hush(); const s = steps[i], drill = !!run; root.step = s; // לבדיקות אוטומטיות
     main.innerHTML = nav.innerHTML = '';
     const bar = top.querySelector('.bar'); bar.classList.toggle('st', drill); const paint = () => { bar.innerHTML = drill ? Array.from({ length: NEED }, (_, j) => `<b class="${j < run.stars ? 'on' : ''}">★</b>`).join('') : steps.map((_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join(''); bar.setAttribute('aria-label', drill ? `${run.stars} כוכבים מתוך ${NEED}` : `מסך ${i + 1} מתוך ${steps.length}`); }; paint(); let miss = 0;
     const text = s.say || s.do || s.ask || s.pick, active = !s.say, box = el('', 'step' + (active && (s.show || s.use) ? ' two' : '')), stage = el('', 'stage'), ctl = el('', 'ctl'), msg = el('', 'msg'); msg.setAttribute('aria-live', 'polite');
@@ -52,7 +52,7 @@ export function play(root, topic, topics, lvl) {
     if (s.pick) { const o = el('', 'opts' + (s.row ? ' row' : '')); s.options.forEach((t, j) => { const b = btn(fmt(t), () => { if (j === s.answer) { b.className = 'yes'; [...o.children].forEach(x => { x.disabled = true; }); ok(s.why || 'נכון!'); } else { b.className = 'no'; b.disabled = true; slip(); say(s.traps?.[j] || s.hint); } }, ''); o.append(b); }); ctl.append(o); }
     ctl.append(msg); scrollTo(0, 0);
   }
-  const hall = (art, title, text, links, extra = '') => { ac.abort(); main.innerHTML = nav.innerHTML = ''; const box = el(`<div class="hall"><div class="award">${art}</div><div><h2>${title}</h2><p>${fmt(text)}</p>${extra}<div class="steps" style="justify-content:flex-start">${links}</div></div></div>`, 'step'); main.append(box); scrollTo(0, 0); };
+  const hall = (art, title, text, links, extra = '') => { hush(); ac.abort(); main.innerHTML = nav.innerHTML = ''; const box = el(`<div class="hall"><div class="award">${art}</div><div><h2>${title}</h2><p>${fmt(text)}</p>${extra}<div class="steps" style="justify-content:flex-start">${links}</div></div></div>`, 'step'); main.append(box); scrollTo(0, 0); };
   const go = (l, t, cls = 'btn') => `<a class="${cls}" href="lesson.html?t=${topic.id}&l=${l}">${t}</a>`, home = '<a class="btn quiet" href="./">לאקדמיה</a>', sheet = `<a class="btn quiet" href="sheet.html?t=${topic.id}&l=${lvl}">דף עבודה</a>`;
 
   // עוצרים לפני שזה מתיש. אין כישלון: חוזרים מחר, או מתחזקים בשלב הקודם

@@ -5,8 +5,15 @@
 <p>אם קשה, האימון נעצר לבד ומציע לחזור לשלב קל יותר. זה חלק מהדרך, לא כישלון.</p>
 <p>אם הדף בעיפרון היה קשה, לא עוברים שלב. מדפיסים "תרגילים אחרים" מאותו שלב ומנסים שוב למחרת.</p>
 <p>בהדפסה בוחרים A4 וגודל 100%, כדי שהסרגלים יצאו באורך אמיתי. ההתקדמות נשמרת רק בדפדפן שבו נעשה האימון.</p>
+<h3 id="voice">הקראה בעברית</h3>
+<p><button type="button" class="btn quiet" id="try">לבדוק את הקול</button></p><p id="said" aria-live="polite"></p>
+<p>אם אין קול עברי, מוסיפים אותו פעם אחת בהגדרות הטאבלט. שמות התפריטים משתנים מעט בין דגמים.</p>
+<p><b>אנדרואיד:</b> בהגדרות מחפשים "המרת טקסט לדיבור", בוחרים במנוע של Google, נכנסים להגדרות שלו, ל"התקנת נתוני קול", ומורידים עברית.</p>
+<p><b>אייפד:</b> הגדרות, נגישות, תוכן מוקרא, קולות, עברית, ומורידים קול.</p>
+<p>אחרי ההתקנה סוגרים את הדפדפן לגמרי ופותחים מחדש.</p>
 <h3>דפי עבודה לפי שלב</h3><ol class="path" id="l"></ol><p class="foot"><a href="certificate.html?parent">תעודת אלוף האלופים, להדפסה לטקס הסיום</a></p></div>
 <script type="module">
-import topics from './topics/index.js'; import { read } from './assets/lib/store.js'; const d = read();
+import { speak } from './assets/lib/voice.js'; import topics from './topics/index.js'; import { read } from './assets/lib/store.js'; const d = read();
 document.getElementById('l').innerHTML = topics.map((t, i) => `<li><span class="num">${i + 1}</span><div><b>${t.title}</b><small>${t.levels.map(l => l.goal).join('. ')}. רמת המבחן.</small><div class="pips">${[1, 2, 3, 4, 5].map(l => `<a class="${d[`${t.id}.${l}`] ? 'on' : ''}" href="sheet.html?t=${t.id}&l=${l}" aria-label="דף לשלב ${l}">${l}</a>`).join('')}</div></div><div class="acts"><a class="btn quiet" href="sheet.html?t=${t.id}&l=all">כל השלבים</a></div></li>`).join('');
+document.getElementById('try').onclick = async () => { const v = await speak('שלום סוכן מאור. כמה זה 20 + 30 = _'); document.getElementById('said').textContent = v ? `אמור להישמע עכשיו קול בעברית (${v}).` : 'לא נמצא קול עברי בדפדפן הזה. ההוראות כאן למטה.'; };
 </script></body></html>

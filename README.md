@@ -33,7 +33,7 @@
 
 בטקסט: `{{3 + 4 = _}}` תרגיל, `[[427]]` מספר צבוע לפי ערך המקום, `**מודגש**`.
 
-כלים אינטראקטיביים: `assets/lib/widgets.js`. ציורים: `assets/lib/draw.js`. אבני בניין לדפים: `assets/lib/paper.js`.
+כלים אינטראקטיביים: `assets/lib/widgets.js`. ציורים: `assets/lib/draw.js`. אבני בניין לדפים: `assets/lib/paper.js`. הקראה בעברית: `assets/lib/voice.js`.
 
 ## העולם של האקדמיה
 
